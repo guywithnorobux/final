@@ -1,0 +1,17 @@
+{
+  "name": "shuttlemon",
+  "version": "1.0.0",
+  "description": "Shuttlemon: a walkable 3D moor with shared rooms. three.js is served by the server; pg is only used when DATABASE_URL is set.",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "three": "0.128.0",
+    "pg": "^8.13.0"
+  }
+}

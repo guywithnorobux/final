@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: shuttlemon
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      # Accounts persist ONLY when this points at a Postgres database.
+      # Render's free web plan wipes the local disk on every restart / spin-down,
+      # so without a database every account is lost and players get logged out and reset.
+      # Use a free, non-expiring Postgres (Neon or Supabase), create a database,
+      # copy its connection string, and set it here in the Render dashboard.
+      - key: DATABASE_URL
+        sync: false
+    # A persistent disk is the alternative, but it needs a PAID instance type:
+    # change "plan: free" above to e.g. "plan: starter" and uncomment this block.
+    # disk:
+    #   name: shuttlemon-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
